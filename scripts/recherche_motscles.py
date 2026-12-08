@@ -23,7 +23,13 @@ def recherche_motscles(requete, limite=5):
     """Retourne les meilleurs documents selon le score de pertinence."""
     curseur = db.documents.find(
         {"$text": {"$search": requete}},
-        {"titre": 1, "categorie": 1, "score": {"$meta": "textScore"}},
+        {
+            "titre": 1,
+            "categorie": 1,
+            "contenu": 1,
+            "metadata.url": 1,
+            "score": {"$meta": "textScore"},
+        },
     ).sort([("score", {"$meta": "textScore"})]).limit(limite)
     return list(curseur)
 
