@@ -19,10 +19,15 @@ def creer_index_texte():
     )
 
 
-def recherche_motscles(requete, limite=5):
-    """Retourne les meilleurs documents selon le score de pertinence."""
+def recherche_motscles(requete, limite=5, filtre=None):
+    """Retourne les meilleurs documents selon le score de pertinence.
+    filtre : dictionnaire MongoDB optionnel (catégorie, tag...)."""
+    requete_mongo = {"$text": {"$search": requete}}
+    if filtre:
+        requete_mongo.update(filtre)
+
     curseur = db.documents.find(
-        {"$text": {"$search": requete}},
+        requete_mongo,
         {
             "titre": 1,
             "categorie": 1,
