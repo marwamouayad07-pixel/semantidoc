@@ -112,7 +112,15 @@ Collection `documents` :
   "modele_embedding": "all-MiniLM-L6-v2"
 }
 ```
+## Données
 
+Le corpus (`data/corpus.json`, 110 documents) est composé de résumés d'articles
+scientifiques collectés via l'API publique d'arXiv (https://export.arxiv.org/api).
+Les métadonnées arXiv sont diffusées sous licence CC0 1.0
+(https://info.arxiv.org/help/api/tou.html). Seuls les titres, résumés, auteurs et
+identifiants sont utilisés, pas les textes complets.
+
+Thank you to arXiv for use of its open access interoperability.
 Fonctionnalités MongoDB exploitées : documents imbriqués (`metadata`), tableaux (`tags`),
 index textuel pondéré, index unique (`metadata.arxiv_id`), agrégations (`$group`, `$unwind`).
 
@@ -129,5 +137,5 @@ génération de code et au débogage. Tout le code a été relu, testé et compr
 
 ## Auteurs
 
-- [Marwa Mouayad ]
-- [Fatimaezzahraa Moumni]
+- Marwa Mouayad 
+- Fatimaezzahraa Moumni
